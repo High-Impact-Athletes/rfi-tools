@@ -1,4 +1,11 @@
 <!DOCTYPE html>
+<script type="application/json" id="cowork-artifact-meta">
+{
+  "name": "Milestone Email Decision Tree",
+  "schemaVersion": 1,
+  "description": "Interactive decision tree for all milestone email campaigns. Includes V1/V1.1/V2/V3 panels per email, SME video placements, A/B tests live as of 20 May 2026, and the new First Non-Self Donation milestone."
+}
+</script>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -54,6 +61,7 @@
 
   .milestone-card { background: white; border: 1.5px solid #e5e5e5; border-radius: 12px; margin-bottom: 10px; overflow: hidden; transition: box-shadow 0.15s; }
   .milestone-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+  .milestone-card.new-card { border-color: #bbf7d0; }
 
   .card-header { display: flex; align-items: center; gap: 12px; padding: 13px 18px; cursor: pointer; user-select: none; }
   .milestone-icon { font-size: 18px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 9px; background: #f4f4f5; flex-shrink: 0; }
@@ -63,6 +71,7 @@
   .badge-row { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .ctr-badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 20px; white-space: nowrap; }
   .ctr-good { background: #dcfce7; color: #15803d; }
+  .ctr-mid { background: #fef3c7; color: #b45309; }
   .ctr-bad { background: #fef2f2; color: #b91c1c; }
   .stage-chip { font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
   .stage-activation { background: #dbeafe; color: #1d4ed8; }
@@ -127,11 +136,12 @@
   .v3-hub-link { font-size: 12px; color: #6d28d9; text-decoration: none; font-weight: 500; }
   .v3-hub-link:hover { text-decoration: underline; }
   .inproduct-box { background: rgba(245,158,11,0.07); border: 1px solid #fde68a; border-radius: 6px; padding: 8px 10px; margin-top: 4px; font-size: 11px; color: #92400e; line-height: 1.5; }
-
   .followup-box { background: rgba(139,92,246,0.07); border: 1px solid #ddd6fe; border-radius: 6px; padding: 8px 10px; margin-top: 4px; font-size: 11px; color: #6d28d9; line-height: 1.4; }
   .followup-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #8b5cf6; margin-bottom: 3px; }
-
+  .sme-box { background: rgba(109,40,217,0.05); border: 1px solid #ddd6fe; border-radius: 6px; padding: 8px 10px; margin-top: 4px; font-size: 11px; color: #4c1d95; line-height: 1.6; }
+  .sme-label { font-size: 9px; font-weight: 700; background: #ede9fe; color: #6d28d9; padding: 2px 6px; border-radius: 3px; display: inline-block; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.05em; }
   .ab-tag { display: inline-block; font-size: 10px; font-weight: 700; background: #fef3c7; color: #b45309; padding: 2px 6px; border-radius: 3px; vertical-align: middle; margin-left: 4px; }
+  .new-tag { display: inline-block; font-size: 10px; font-weight: 700; background: #dcfce7; color: #15803d; padding: 2px 6px; border-radius: 3px; vertical-align: middle; margin-left: 4px; }
   .check-tag { display: inline-block; font-size: 10px; font-weight: 700; background: #fef2f2; color: #b91c1c; padding: 2px 6px; border-radius: 3px; }
 
   .stats-bar { display: flex; gap: 16px; padding: 10px 16px; background: #fafafa; border-top: 1px solid #f0f0f0; flex-wrap: wrap; }
@@ -155,21 +165,21 @@
 
 <div class="header">
   <h1>🪄 Milestones Magic — Email Roadmap</h1>
-  <p>8 active campaigns &nbsp;·&nbsp; All sending automatically &nbsp;·&nbsp; Updated 12 May 2026</p>
+  <p>8 active campaigns + 1 new milestone &nbsp;·&nbsp; V1.1 live &nbsp;·&nbsp; 2 A/B tests active &nbsp;·&nbsp; Updated 20 May 2026</p>
 </div>
 
 <div class="summary-bar">
   <div class="summary-stat"><div class="num">8</div><div class="lbl">Active campaigns</div></div>
   <div class="summary-divider"></div>
-  <div class="summary-stat"><div class="num" style="color:#b91c1c">7</div><div class="lbl">Missing CTA</div></div>
+  <div class="summary-stat"><div class="num" style="color:#15803d">Live</div><div class="lbl">V1.1 status</div></div>
   <div class="summary-divider"></div>
-  <div class="summary-stat"><div class="num" style="color:#b91c1c">8</div><div class="lbl">Missing preheader</div></div>
+  <div class="summary-stat"><div class="num" style="color:#b45309">2</div><div class="lbl">A/B tests active</div></div>
   <div class="summary-divider"></div>
-  <div class="summary-stat"><div class="num" style="color:#b91c1c">8</div><div class="lbl">Missing from name</div></div>
+  <div class="summary-stat"><div class="num" style="color:#6d28d9">4</div><div class="lbl">SME video placements</div></div>
   <div class="summary-divider"></div>
   <div class="summary-stat"><div class="num" style="color:#15803d">15.7%</div><div class="lbl">Best CTR (self-donation)</div></div>
   <div class="summary-divider"></div>
-  <div class="summary-stat"><div class="num" style="color:#b91c1c">~0.9%</div><div class="lbl">Avg CTR (other 7)</div></div>
+  <div class="summary-stat"><div class="num" style="color:#b91c1c">1.0–1.9%</div><div class="lbl">CTR range (other 7)</div></div>
 </div>
 
 <div class="roadmap-banner">
@@ -183,7 +193,7 @@
     <div class="roadmap-col">
       <div class="rc-chip rc-v11">V1.1</div>
       <div class="rc-desc">Quick fixes: preheader, from name, CTA button on existing copy. No body or subject changes.</div>
-      <span class="rc-status rs-pending">Pending approval</span>
+      <span class="rc-status rs-live">Live</span>
     </div>
     <div class="roadmap-col">
       <div class="rc-chip rc-v2">V2</div>
@@ -205,7 +215,7 @@
       <h4>4 Email Gates (CIO) — each a 4-email sequence</h4>
       <ul>
         <li>Gate 1: Power Start — Activate (new, no current CIO equivalent)</li>
-        <li>Gate 2: First Rep — First donation incl. self-donate</li>
+        <li>Gate 2: First Rep — First non-self donation</li>
         <li>Gate 3: Halfway Line — 50% of goal</li>
         <li>Gate 4: Finish Line — 100% of goal</li>
       </ul>
@@ -326,7 +336,7 @@
         <div class="field"><div class="field-label">Subject</div><div class="field-value unchanged">Unchanged</div></div>
         <div class="field"><div class="field-label">Preheader</div><div class="field-value new11">The smartest move in fundraising? Believing in yourself first.</div></div>
         <div class="field"><div class="field-label">From name</div><div class="field-value new11">Race for Impact</div></div>
-        <div class="field"><div class="field-label">Body</div><div class="body-unchanged"><span class="unchanged-badge">Unchanged</span>Hi [name], You've just unlocked momentum with a self-donation. It's one of the smartest moves you can make: kickstarting progress, showing belief in your own challenge, and setting the pace for others to follow. Now it's time to build on that spark. Share your page and invite your supporters to join you. The first lap is already behind you. You're off and running!</div></div>
+        <div class="field"><div class="field-label">Body</div><div class="body-unchanged"><span class="unchanged-badge">Unchanged</span>Hi [name], You've just unlocked momentum with a self-donation...</div></div>
         <div class="field"><div class="field-label">CTA</div><div class="cta-pill v11-cta">Upgrade to button</div><div class="cta-note">"Share your fundraising page"</div></div>
         <div class="field"><div class="field-label">Follow-up</div><div class="field-value unchanged">None</div></div>
       </div>
@@ -363,6 +373,67 @@
   </div>
 </div>
 
+<!-- NEW: First Non-Self Donation -->
+<div class="milestone-card new-card">
+  <div class="card-header" onclick="toggleCard(this)">
+    <div class="milestone-icon">🎯</div>
+    <div class="milestone-meta">
+      <div class="milestone-name">First Rep — First Non-Self Donation <span class="new-tag">NEW 20 MAY</span></div>
+      <div class="milestone-trigger">Trigger: nonSelfDonationTotal &gt; 0 (updated 20 May) &nbsp;·&nbsp; CIO campaign: TBC — create new</div>
+    </div>
+    <div class="badge-row">
+      <span class="stage-chip stage-activation">Activation</span>
+      <span class="ctr-badge" style="background:#f0f0f0;color:#888">No email yet</span>
+    </div>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="card-body">
+    <div class="panels">
+      <div class="panel panel-current">
+        <div class="panel-label label-current"><span class="dot"></span>Current V1</div>
+        <div class="field"><div class="field-label">Status</div><div class="field-value missing">No CIO campaign exists yet.</div></div>
+        <div class="field"><div class="field-label">Trigger change</div><div class="body-v1" style="color:#c2410c">Updated 20 May 2026 by Kevin. Changed from donationCount >= 1 (included self-donations) to nonSelfDonationTotal > 0. First non-self donation is the meaningful external signal.</div></div>
+        <div class="field"><div class="field-label">Platform asset</div><div class="field-value">Hugo's 3-frame swipe experience exists. Frame 3 = video slot, currently a still placeholder.</div></div>
+      </div>
+      <div class="panel panel-v11">
+        <div class="panel-label label-v11"><span class="dot"></span>V1.1 / Build</div>
+        <div class="field"><div class="field-label">Status</div><div class="field-value unchanged">New campaign to build — not a V1.1 fix.</div></div>
+        <div class="field"><div class="field-label">Owner</div><div class="field-value new11">Paddy to create CIO campaign on return (~28 May)</div></div>
+        <div class="field"><div class="field-label">SME Video — Placement 3</div>
+          <div class="sme-box">
+            <div class="sme-label">SME Placement 3</div>
+            Impact-per-dollar video per cause area. Shown in frame 3 of Hugo's swipe asset.<br><br>
+            MH: If you're doing HYROX / Touched by mental health (Cam + Kevin to confirm)<br>
+            WE: AkhilBansal_socialcutdown_every$150 — Ready<br>
+            GH: GlobalHealth_FundChoice_reel_V1 — Needs Summer edit<br>
+            AW: LewisBollard_Contextual_Raise1000dollars_9x16 — Ready<br>
+            CS: DanStein_Contextual_Raise1000Dollars_9x16 — Ready
+          </div>
+        </div>
+      </div>
+      <div class="panel panel-v2">
+        <div class="panel-label label-v2"><span class="dot"></span>V2 Build</div>
+        <div class="field"><div class="field-label">Subject</div><div class="field-value new2">Someone just backed you. Here's what that makes possible.</div></div>
+        <div class="field"><div class="field-label">Preheader</div><div class="field-value new2">Your first external donation just came in.</div></div>
+        <div class="field"><div class="field-label">Body</div><div class="body-draft">Someone outside your immediate circle just donated to your cause. That means your message is landing. This is what it creates — watch this.</div></div>
+        <div class="field"><div class="field-label">CTA</div><div class="cta-pill v2-cta">Share your fundraising page</div></div>
+        <div class="field"><div class="field-label">Video</div><div class="field-value new2">Cause-area impact clip embedded via Cloudflare page (Kevin building)</div></div>
+      </div>
+      <div class="panel panel-v3">
+        <div class="panel-label label-v3"><span class="dot"></span>V3 Vision <span class="v3-gate-tag">GATE 2</span></div>
+        <div class="field"><div class="field-label">Gate</div><div class="field-value new3">First Rep — first non-self donation received</div></div>
+        <div class="field"><div class="field-label">Reward email</div><div class="field-value new3">Impact card + cause-area video + "Your donors said yes" share card</div></div>
+        <div class="field"><div class="field-label">Exit</div><div class="field-value new3">Action completed → reward → Gate 3</div></div>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat">CIO campaign: <strong>TBC — Paddy to build on return</strong></div>
+      <div class="stat">SME video: <strong>Placement 3 — 3 of 5 ready, MH needs Cam + Kevin input</strong></div>
+      <div class="stat">Platform: <strong>Hugo's swipe asset exists, video slot is placeholder</strong></div>
+    </div>
+  </div>
+</div>
+
 <!-- STAGE 04 -->
 <div class="stage-label">Stage 04 — Ignition (Weeks 1–2)</div>
 
@@ -370,7 +441,7 @@
   <div class="card-header" onclick="toggleCard(this)">
     <div class="milestone-icon">💪</div>
     <div class="milestone-meta">
-      <div class="milestone-name">Squad Strength — 5 Donors</div>
+      <div class="milestone-name">Squad Strength — 5 Donors <span class="ab-tag">A/B TEST PENDING</span></div>
       <div class="milestone-trigger">Trigger: 5th donation received &nbsp;·&nbsp; CIO ID: 38</div>
     </div>
     <div class="badge-row">
@@ -386,7 +457,7 @@
         <div class="field"><div class="field-label">Subject</div><div class="field-value">You've Got a Team Behind You</div></div>
         <div class="field"><div class="field-label">Preheader</div><div class="field-value missing">Not set</div></div>
         <div class="field"><div class="field-label">From name</div><div class="field-value missing">Not set</div></div>
-        <div class="field"><div class="field-label">Body</div><div class="body-v1">Hi [name], There's strength in numbers, and your numbers signal a team effort. You now have 5 people who believe in your cause. You're building momentum, and we love to see it. 👏🏽</div></div>
+        <div class="field"><div class="field-label">Body</div><div class="body-v1">Hi [name], There's strength in numbers, and your numbers signal a team effort. You now have 5 people who believe in your cause. You're building momentum, and we love to see it.</div></div>
         <div class="field"><div class="field-label">CTA</div><div class="cta-pill none">No CTA</div></div>
         <div class="field"><div class="field-label">Follow-up</div><div class="field-value missing">None</div></div>
       </div>
@@ -395,7 +466,7 @@
         <div class="field"><div class="field-label">Subject</div><div class="field-value unchanged">Unchanged</div></div>
         <div class="field"><div class="field-label">Preheader</div><div class="field-value new11">Your first team is in. Here's what to do next.</div></div>
         <div class="field"><div class="field-label">From name</div><div class="field-value new11">Race for Impact</div></div>
-        <div class="field"><div class="field-label">Body</div><div class="body-unchanged"><span class="unchanged-badge">Unchanged</span>Hi [name], There's strength in numbers, and your numbers signal a team effort. You now have 5 people who believe in your cause. You're building momentum, and we love to see it. 👏🏽</div></div>
+        <div class="field"><div class="field-label">Body</div><div class="body-unchanged"><span class="unchanged-badge">Unchanged</span>Hi [name], There's strength in numbers...</div></div>
         <div class="field"><div class="field-label">CTA</div><div class="cta-pill v11-cta">New button</div><div class="cta-note">"Share this milestone"</div></div>
         <div class="field"><div class="field-label">Follow-up</div><div class="field-value unchanged">None</div></div>
       </div>
@@ -420,8 +491,8 @@
       </div>
     </div>
     <div class="stats-bar">
-      <div class="stat">V1.1: <strong>Preheader + from name + button</strong></div>
-      <div class="stat">V2 asset: <strong>"My First 5" share card (not yet built)</strong></div>
+      <div class="stat">V1.1: <strong>Preheader + from name + button — Live</strong></div>
+      <div class="stat">A/B test: <strong>Donor name in subject line — data ready (Kevin's Cloudflare worker), CIO test not yet configured (Maria's action)</strong></div>
       <div class="stat">V3 dependency: <strong>Platform gate logic + asset</strong></div>
     </div>
   </div>
@@ -431,7 +502,7 @@
   <div class="card-header" onclick="toggleCard(this)">
     <div class="milestone-icon">⚡</div>
     <div class="milestone-meta">
-      <div class="milestone-name">Pace Setter — 25% of Goal</div>
+      <div class="milestone-name">Pace Setter — 25% of Goal <span class="ab-tag">A/B LIVE</span></div>
       <div class="milestone-trigger">Trigger: 25% fundraising target reached &nbsp;·&nbsp; CIO ID: 47</div>
     </div>
     <div class="badge-row">
@@ -456,9 +527,9 @@
         <div class="field"><div class="field-label">Subject</div><div class="field-value unchanged">Unchanged</div></div>
         <div class="field"><div class="field-label">Preheader</div><div class="field-value new11">25% done. Here's the one thing to do right now.</div></div>
         <div class="field"><div class="field-label">From name</div><div class="field-value new11">Race for Impact</div></div>
-        <div class="field"><div class="field-label">Body</div><div class="body-unchanged"><span class="unchanged-badge">Unchanged</span>Hi [name], You're 1/4 of the way toward your goal, so take a moment to celebrate your wins. Keep setting the pace, as every milestone gets you closer to changing the world.</div></div>
+        <div class="field"><div class="field-label">Body</div><div class="body-unchanged"><span class="unchanged-badge">Unchanged</span>Hi [name], You're 1/4 of the way...</div></div>
         <div class="field"><div class="field-label">CTA</div><div class="cta-pill v11-cta">New button</div><div class="cta-note">"Share your progress"</div></div>
-        <div class="field"><div class="field-label">Follow-up</div><div class="field-value unchanged">None</div></div>
+        <div class="field"><div class="field-label">A/B test — LIVE</div><div class="field-value new11">Subject line personalisation test running. No video added — test in progress.</div></div>
       </div>
       <div class="panel panel-v2">
         <div class="panel-label label-v2"><span class="dot"></span>V2 Rewrite</div>
@@ -469,7 +540,6 @@
         <div class="field"><div class="field-label">Body</div><div class="body-draft">25% of your goal is in. That's real momentum. The fastest way to get from 25% to 50% isn't finding new donors. It's activating the ones you already have.</div></div>
         <div class="field"><div class="field-label">CTA</div><div class="cta-pill v2-cta">Share your progress</div></div>
         <div class="field"><div class="field-label">Caption</div><div class="caption-draft">"I'm 25% to my fundraising goal for [cause]. Every donation counts. Here's my page if you want to back me: [link]"</div></div>
-        <div class="field"><div class="field-label">Follow-up</div><div class="field-value unchanged">None</div></div>
       </div>
       <div class="panel panel-v3">
         <div class="panel-label label-v3"><span class="dot"></span>V3 Vision <span class="v3-inproduct-tag">IN-PRODUCT</span></div>
@@ -477,13 +547,12 @@
         <div class="field"><div class="field-label">Platform rewards</div>
           <div class="inproduct-box">Impact dashboard access unlocks<br>"25% there" progress card<br>Strava impact stickers<br>Leaderboard position reveal</div>
         </div>
-        <div class="field"><div class="field-label">Why</div><div class="field-value new3">Keeps journey rich without email fatigue. Platform handles delivery.</div></div>
       </div>
     </div>
     <div class="stats-bar">
       <div class="stat">Sends: <strong>9,514 (largest milestone)</strong></div>
-      <div class="stat">V1.1: <strong>Preheader + from name + button</strong></div>
-      <div class="stat">V2 asset: <strong>25% progress card (not yet built)</strong></div>
+      <div class="stat">V1.1: <strong>Preheader + from name + button — Live</strong></div>
+      <div class="stat">A/B test: <strong>Subject line personalisation — LIVE</strong></div>
     </div>
   </div>
 </div>
@@ -513,27 +582,23 @@
         <div class="field"><div class="field-label">From name</div><div class="field-value missing">Not set</div></div>
         <div class="field"><div class="field-label">Body</div><div class="body-v1">Hi [name], You've inspired 10 people to believe in your cause. 10 people believe in you. Now, show them what you're about, keep driving forward.</div></div>
         <div class="field"><div class="field-label">CTA</div><div class="cta-pill none">No CTA</div></div>
-        <div class="field"><div class="field-label">Follow-up</div><div class="field-value missing">None</div></div>
       </div>
       <div class="panel panel-v11">
         <div class="panel-label label-v11"><span class="dot"></span>V1.1 Quick Fix</div>
         <div class="field"><div class="field-label">Subject</div><div class="field-value unchanged">Unchanged</div></div>
         <div class="field"><div class="field-label">Preheader</div><div class="field-value new11">Your donors showed up. Here's how to show up for them.</div></div>
         <div class="field"><div class="field-label">From name</div><div class="field-value new11">Race for Impact</div></div>
-        <div class="field"><div class="field-label">Body</div><div class="body-unchanged"><span class="unchanged-badge">Unchanged</span>Hi [name], You've inspired 10 people to believe in your cause. 10 people believe in you. Now, show them what you're about, keep driving forward.</div></div>
+        <div class="field"><div class="field-label">Body</div><div class="body-unchanged"><span class="unchanged-badge">Unchanged</span>Hi [name], You've inspired 10 people to believe in your cause...</div></div>
         <div class="field"><div class="field-label">CTA</div><div class="cta-pill v11-cta">New button</div><div class="cta-note">"Share your fundraising page"</div></div>
-        <div class="field"><div class="field-label">Follow-up</div><div class="field-value unchanged">None</div></div>
       </div>
       <div class="panel panel-v2">
         <div class="panel-label label-v2"><span class="dot"></span>V2 Rewrite</div>
         <div class="field"><div class="field-label">Subject A</div><div class="field-value new2">Ten people showed up. Time to show up for them.</div></div>
         <div class="field"><div class="field-label">Subject B</div><div class="subject-alt">Your donors came through. Here's what to do next.</div></div>
         <div class="field"><div class="field-label">Preheader</div><div class="field-value new2">Ten people believed in you. Let them know it meant something.</div></div>
-        <div class="field"><div class="field-label">From name</div><div class="field-value new2">Race for Impact</div></div>
-        <div class="field"><div class="field-label">Body</div><div class="body-draft">Ten people showed up for you. Ten people looked at your cause, looked at your race, and backed you personally. Before you push for the next milestone, take one minute to say thank you publicly. Your donors feel seen. Everyone else sees what kind of community is forming around your race.</div></div>
+        <div class="field"><div class="field-label">Body</div><div class="body-draft">Ten people showed up for you. Before you push for the next milestone, take one minute to say thank you publicly. Your donors feel seen. Everyone else sees what kind of community is forming around your race.</div></div>
         <div class="field"><div class="field-label">CTA</div><div class="cta-pill v2-cta">Share your fundraising page</div></div>
-        <div class="field"><div class="field-label">Caption</div><div class="caption-draft">"Ten people are backing my race for [cause]. This is what it looks like when a community comes together. Thank you. My page is here if you want to join them: [link]"</div></div>
-        <div class="field"><div class="field-label">Follow-up</div><div class="field-value unchanged">None</div></div>
+        <div class="field"><div class="field-label">Caption</div><div class="caption-draft">"Ten people are backing my race for [cause]. This is what it looks like when a community comes together. My page is here: [link]"</div></div>
       </div>
       <div class="panel panel-v3">
         <div class="panel-label label-v3"><span class="dot"></span>V3 Vision <span class="v3-inproduct-tag">IN-PRODUCT</span></div>
@@ -541,11 +606,10 @@
         <div class="field"><div class="field-label">Platform rewards</div>
           <div class="inproduct-box">Thank Your Donors e-cards for all 10<br>Pre-written thank-you messages<br>Race Tracker share link<br>PUMA/Decathlon code + WhatsApp group + expert videos<br>Donor thank-you flow in-app</div>
         </div>
-        <div class="field"><div class="field-label">Why</div><div class="field-value new3">Keeps journey rich without email fatigue. Platform handles delivery.</div></div>
       </div>
     </div>
     <div class="stats-bar">
-      <div class="stat">V1.1: <strong>Preheader + from name + button</strong></div>
+      <div class="stat">V1.1: <strong>Preheader + from name + button — Live</strong></div>
       <div class="stat">V2 asset: <strong>Donor thank-you cards (not yet built)</strong></div>
       <div class="stat">V3 dependency: <strong>Donor name data + card generation + platform gate</strong></div>
     </div>
@@ -561,7 +625,7 @@
     </div>
     <div class="badge-row">
       <span class="stage-chip stage-grind">The Grind</span>
-      <span class="ctr-badge ctr-bad">~0.9% CTR</span>
+      <span class="ctr-badge ctr-mid">1.9% CTR</span>
     </div>
     <span class="chevron">▼</span>
   </div>
@@ -572,29 +636,36 @@
         <div class="field"><div class="field-label">Subject</div><div class="field-value">Halfway to Big Impact</div></div>
         <div class="field"><div class="field-label">Preheader</div><div class="field-value missing">Not set</div></div>
         <div class="field"><div class="field-label">From name</div><div class="field-value missing">Not set</div></div>
-        <div class="field"><div class="field-label">Body</div><div class="body-v1">Hi [name], Impact Racing adds another dimension of determination to HYROX. You've stepped up to the challenge and have shown grit, and now, you're halfway to your goal. Keep going. 👏🏽</div></div>
+        <div class="field"><div class="field-label">Body</div><div class="body-v1">Hi [name], Impact Racing adds another dimension of determination to HYROX. You've stepped up to the challenge and have shown grit, and now, you're halfway to your goal. Keep going.</div></div>
         <div class="field"><div class="field-label">CTA</div><div class="cta-pill none">No CTA</div></div>
-        <div class="field"><div class="field-label">Follow-up</div><div class="field-value missing">None</div></div>
       </div>
       <div class="panel panel-v11">
         <div class="panel-label label-v11"><span class="dot"></span>V1.1 Quick Fix</div>
         <div class="field"><div class="field-label">Subject</div><div class="field-value unchanged">Unchanged</div></div>
         <div class="field"><div class="field-label">Preheader</div><div class="field-value new11">You've raised half your goal. Here's the move that gets you to the finish.</div></div>
         <div class="field"><div class="field-label">From name</div><div class="field-value new11">Race for Impact</div></div>
-        <div class="field"><div class="field-label">Body</div><div class="body-unchanged"><span class="unchanged-badge">Unchanged</span>Hi [name], Impact Racing adds another dimension of determination to HYROX. You've stepped up to the challenge and have shown grit, and now, you're halfway to your goal. Keep going. 👏🏽</div></div>
+        <div class="field"><div class="field-label">Body</div><div class="body-unchanged"><span class="unchanged-badge">Unchanged</span>Hi [name], Impact Racing adds another dimension...</div></div>
         <div class="field"><div class="field-label">CTA</div><div class="cta-pill v11-cta">New button</div><div class="cta-note">"Send to someone now"</div></div>
-        <div class="field"><div class="field-label">Follow-up</div><div class="field-value unchanged">None</div></div>
+        <div class="field"><div class="field-label">SME Video — Placement 4</div>
+          <div class="sme-box">
+            <div class="sme-label">SME Placement 4</div>
+            Emotional halfway-point video per cause area. Shown after CTA or as thumbnail above it.<br><br>
+            MH: MarkWilliamson_socialcutdown_Life more worth living — Ready<br>
+            WE: IlonaArih_socialcutdown_Breaking the cycle — Ready<br>
+            GH: GlobalHealth_FundChoice_reel_V3 — Needs Summer edit<br>
+            AW: LewisBollard_Contextual_EveryAnimal_9x16 — Ready<br>
+            CS: SophiePrinz_PushingOthersToDoTheRightThing — Ready
+          </div>
+        </div>
       </div>
       <div class="panel panel-v2">
         <div class="panel-label label-v2"><span class="dot"></span>V2 Rewrite</div>
         <div class="field"><div class="field-label">Subject A</div><div class="field-value new2">Halfway there. One person gets you to 75%.</div></div>
         <div class="field"><div class="field-label">Subject B</div><div class="subject-alt">Half the goal. Double the momentum.</div></div>
         <div class="field"><div class="field-label">Preheader</div><div class="field-value new2">You've raised half your goal. Here's the one move that gets you to the finish.</div></div>
-        <div class="field"><div class="field-label">From name</div><div class="field-value new2">Race for Impact</div></div>
         <div class="field"><div class="field-label">Body</div><div class="body-draft">You're halfway there. That's not just a number. That's momentum built from nothing. The fastest way to get from 50% to 100% isn't finding new donors. It's activating the ones who are already watching you. Pick one person who hasn't donated yet. Send them this.</div></div>
         <div class="field"><div class="field-label">CTA</div><div class="cta-pill v2-cta">Send to someone now</div></div>
         <div class="field"><div class="field-label">Caption</div><div class="caption-draft">"I'm halfway to my fundraising goal for [cause]. One more donation and I'm past halfway. Here's my page: [link]"</div></div>
-        <div class="field"><div class="field-label">Follow-up</div><div class="field-value unchanged">None</div></div>
       </div>
       <div class="panel panel-v3">
         <div class="panel-label label-v3"><span class="dot"></span>V3 Vision <span class="v3-gate-tag">GATE 3</span></div>
@@ -612,9 +683,10 @@
       </div>
     </div>
     <div class="stats-bar">
-      <div class="stat">V1.1: <strong>Preheader + from name + button</strong></div>
-      <div class="stat">V2 asset: <strong>Halfway progress card (not yet built)</strong></div>
-      <div class="stat">Note: <strong>Leaderboard angle worth testing here (per audit)</strong></div>
+      <div class="stat">Sends (45 days): <strong>108</strong></div>
+      <div class="stat">CTR: <strong>1.9% — highest of all grind milestones</strong></div>
+      <div class="stat">SME video: <strong>Placement 4 — 4 of 5 ready, GH pending Summer edit</strong></div>
+      <div class="stat">Blocker: <strong>Kevin to set up liquid conditionals + Cloudflare pages</strong></div>
     </div>
   </div>
 </div>
@@ -628,7 +700,7 @@
     </div>
     <div class="badge-row">
       <span class="stage-chip stage-grind">The Grind</span>
-      <span class="ctr-badge ctr-bad">~0.9% CTR</span>
+      <span class="ctr-badge ctr-bad">1.6% CTR</span>
     </div>
     <span class="chevron">▼</span>
   </div>
@@ -639,29 +711,25 @@
         <div class="field"><div class="field-label">Subject</div><div class="field-value">Endurance is Everything</div></div>
         <div class="field"><div class="field-label">Preheader</div><div class="field-value missing">Not set</div></div>
         <div class="field"><div class="field-label">From name</div><div class="field-value missing">Not set</div></div>
-        <div class="field"><div class="field-label">Body</div><div class="body-v1">Hi [name], You're lunging forward and proving endurance. At 75% of your target, we know you'll pull it off. Finish strong. You've got this. 🙌🏽</div></div>
+        <div class="field"><div class="field-label">Body</div><div class="body-v1">Hi [name], You're lunging forward and proving endurance. At 75% of your target, we know you'll pull it off. Finish strong. You've got this.</div></div>
         <div class="field"><div class="field-label">CTA</div><div class="cta-pill none">No CTA</div></div>
-        <div class="field"><div class="field-label">Follow-up</div><div class="field-value missing">None</div></div>
       </div>
       <div class="panel panel-v11">
         <div class="panel-label label-v11"><span class="dot"></span>V1.1 Quick Fix</div>
         <div class="field"><div class="field-label">Subject</div><div class="field-value unchanged">Unchanged</div></div>
         <div class="field"><div class="field-label">Preheader</div><div class="field-value new11">75% done. The finish line just got real.</div></div>
         <div class="field"><div class="field-label">From name</div><div class="field-value new11">Race for Impact</div></div>
-        <div class="field"><div class="field-label">Body</div><div class="body-unchanged"><span class="unchanged-badge">Unchanged</span>Hi [name], You're lunging forward and proving endurance. At 75% of your target, we know you'll pull it off. Finish strong. You've got this. 🙌🏽</div></div>
+        <div class="field"><div class="field-label">Body</div><div class="body-unchanged"><span class="unchanged-badge">Unchanged</span>Hi [name], You're lunging forward...</div></div>
         <div class="field"><div class="field-label">CTA</div><div class="cta-pill v11-cta">New button</div><div class="cta-note">"Share your stretch goal"</div></div>
-        <div class="field"><div class="field-label">Follow-up</div><div class="field-value unchanged">None</div></div>
       </div>
       <div class="panel panel-v2">
         <div class="panel-label label-v2"><span class="dot"></span>V2 Rewrite</div>
         <div class="field"><div class="field-label">Subject A</div><div class="field-value new2">75% done. One push gets you there.</div></div>
         <div class="field"><div class="field-label">Subject B</div><div class="subject-alt">You're close. Here's what the last 25% funds.</div></div>
         <div class="field"><div class="field-label">Preheader</div><div class="field-value new2">75% done. The finish line just got real.</div></div>
-        <div class="field"><div class="field-label">From name</div><div class="field-value new2">Race for Impact</div></div>
-        <div class="field"><div class="field-label">Body</div><div class="body-draft">75% of your goal is in. Now get specific: you're $[remaining amount] away from hitting 100%. One more share. One more donor. One more ask. The people who get to the finish line aren't the ones with the most connections. They're the ones who ask one more time.</div></div>
+        <div class="field"><div class="field-label">Body</div><div class="body-draft">75% of your goal is in. Now get specific: you're $[remaining amount] away from hitting 100%. One more share. One more donor. One more ask.</div></div>
         <div class="field"><div class="field-label">CTA</div><div class="cta-pill v2-cta">Share your stretch goal</div></div>
         <div class="field"><div class="field-label">Caption</div><div class="caption-draft">"I'm 75% to my fundraising goal for [cause]. I'm $[X] away from making it happen. Here's my page: [link]"</div></div>
-        <div class="field"><div class="field-label">Follow-up</div><div class="field-value unchanged">None</div></div>
       </div>
       <div class="panel panel-v3">
         <div class="panel-label label-v3"><span class="dot"></span>V3 Vision <span class="v3-inproduct-tag">IN-PRODUCT</span></div>
@@ -669,13 +737,12 @@
         <div class="field"><div class="field-label">Platform rewards</div>
           <div class="inproduct-box">"75% and counting" card<br>PureSport full race day nutrition pack<br>Stretch goal impact preview<br>Countdown urgency in-app</div>
         </div>
-        <div class="field"><div class="field-label">Why</div><div class="field-value new3">Keeps journey rich without email fatigue. Platform handles delivery.</div></div>
       </div>
     </div>
     <div class="stats-bar">
-      <div class="stat">V1.1: <strong>Preheader + from name + button</strong></div>
-      <div class="stat">V2 asset: <strong>"75% and counting" card (not yet built)</strong></div>
-      <div class="stat">V3 dependency: <strong>Dynamic $ data + platform gate + time-bound logic</strong></div>
+      <div class="stat">Sends (45 days): <strong>125</strong></div>
+      <div class="stat">CTR: <strong>1.6%</strong></div>
+      <div class="stat">V1.1: <strong>Preheader + from name + button — Live</strong></div>
     </div>
   </div>
 </div>
@@ -692,7 +759,7 @@
     </div>
     <div class="badge-row">
       <span class="stage-chip stage-final">Final Push</span>
-      <span class="ctr-badge ctr-bad">~0.9% CTR</span>
+      <span class="ctr-badge ctr-bad">1.0% CTR</span>
     </div>
     <span class="chevron">▼</span>
   </div>
@@ -703,37 +770,33 @@
         <div class="field"><div class="field-label">Subject</div><div class="field-value">✨ You Made It! ✨</div></div>
         <div class="field"><div class="field-label">Preheader</div><div class="field-value missing">Not set</div></div>
         <div class="field"><div class="field-label">From name</div><div class="field-value missing">Not set</div></div>
-        <div class="field"><div class="field-label">Body</div><div class="body-v1">Hi [name], You paced yourself. You beat burnout. You made it to the finish line. 😮‍💨 Now, it's time to celebrate your achievement and thank your supporters. With your effort and their donations, you've helped change the world. Got more in you? If there's time left on the clock, why not go big? Set a stretch goal, share it with your supporters and see how far you can take this thing. 💪</div></div>
+        <div class="field"><div class="field-label">Body</div><div class="body-v1">Hi [name], You paced yourself. You beat burnout. You made it to the finish line. Now, it's time to celebrate your achievement and thank your supporters. With your effort and their donations, you've helped change the world. Got more in you? If there's time left on the clock, why not go big? Set a stretch goal, share it with your supporters and see how far you can take this thing.</div></div>
         <div class="field"><div class="field-label">CTA</div><div class="cta-pill none">No CTA (stretch goal mentioned in text only)</div></div>
-        <div class="field"><div class="field-label">Follow-up</div><div class="field-value missing">None</div></div>
       </div>
       <div class="panel panel-v11">
         <div class="panel-label label-v11"><span class="dot"></span>V1.1 Quick Fix</div>
         <div class="field"><div class="field-label">Subject</div><div class="field-value unchanged">Unchanged</div></div>
         <div class="field"><div class="field-label">Preheader</div><div class="field-value new11">Goal reached. Here's what the best fundraisers do next.</div></div>
         <div class="field"><div class="field-label">From name</div><div class="field-value new11">Race for Impact</div></div>
-        <div class="field"><div class="field-label">Body</div><div class="body-unchanged"><span class="unchanged-badge">Unchanged</span>Hi [name], You paced yourself. You beat burnout. You made it to the finish line. 😮‍💨 Now, it's time to celebrate your achievement and thank your supporters. With your effort and their donations, you've helped change the world. Got more in you? If there's time left on the clock, why not go big? Set a stretch goal, share it with your supporters and see how far you can take this thing. 💪</div></div>
+        <div class="field"><div class="field-label">Body</div><div class="body-unchanged"><span class="unchanged-badge">Unchanged</span>Hi [name], You paced yourself. You beat burnout...</div></div>
         <div class="field"><div class="field-label">CTA</div><div class="cta-pill v11-cta">New button</div><div class="cta-note">"Share your achievement"</div></div>
-        <div class="field"><div class="field-label">Follow-up</div><div class="field-value unchanged">None</div></div>
       </div>
       <div class="panel panel-v2">
         <div class="panel-label label-v2"><span class="dot"></span>V2 Rewrite</div>
         <div class="field"><div class="field-label">Subject A</div><div class="field-value new2">You did it. Now let's go bigger.</div></div>
         <div class="field"><div class="field-label">Subject B</div><div class="subject-alt">100%. You actually did that.</div></div>
         <div class="field"><div class="field-label">Preheader</div><div class="field-value new2">Goal reached. Here's what the best fundraisers do next.</div></div>
-        <div class="field"><div class="field-label">From name</div><div class="field-value new2">Race for Impact</div></div>
-        <div class="field"><div class="field-label">Body</div><div class="body-draft">You hit 100%. You set a goal. You showed up for it. People rallied behind you. That's not an accident — that's a campaign you ran. Now celebrate it properly. Post your finish. Share what you raced for. Let the people who backed you know what their support just made possible. Got more in you? Set a stretch goal and keep this going.</div></div>
+        <div class="field"><div class="field-label">Body</div><div class="body-draft">You hit 100%. You set a goal. You showed up for it. People rallied behind you. That's not an accident — that's a campaign you ran. Now celebrate it properly. Post your finish. Share what you raced for. Let the people who backed you know what their support just made possible.</div></div>
         <div class="field"><div class="field-label">CTA</div><div class="cta-pill v2-cta">Share your achievement</div></div>
         <div class="field"><div class="field-label">Caption</div><div class="caption-draft">"I just hit my fundraising goal for [cause] at HYROX. Thank you to everyone who backed me. Here's what we did together: [link]"</div></div>
-        <div class="field"><div class="field-label">Follow-up</div><div class="field-value unchanged">None</div></div>
       </div>
       <div class="panel panel-v3">
         <div class="panel-label label-v3"><span class="dot"></span>V3 Vision <span class="v3-gate-tag">GATE 4</span></div>
         <div class="field"><div class="field-label">Gate</div><div class="field-value new3">Finish Line — 100% of goal</div></div>
         <div class="field"><div class="field-label">4-email sequence</div>
           <div class="followup-box">
-            <div class="followup-label">Day 0: The How</div>"You're £X away. One more share closes it." Email your office toolkit. The gap is one post.<br><br>
-            <div class="followup-label">Day 2: The Carrot</div>Win free charity ticket for next season + HYROX World Champs experience pack. Biggest prize for biggest milestone.<br><br>
+            <div class="followup-label">Day 0: The How</div>"You're £X away. One more share closes it." Email your office toolkit.<br><br>
+            <div class="followup-label">Day 2: The Carrot</div>Win free charity ticket for next season + HYROX World Champs experience pack.<br><br>
             <div class="followup-label">Day 4: The Proof</div>"X racers smashed their goal this week." Full impact preview of what 100% funds.<br><br>
             <div class="followup-label">Day 6: The Push</div>"Race day is in X days. Your goal is Y% done. This is your last week." Final countdown.
           </div>
@@ -743,9 +806,9 @@
       </div>
     </div>
     <div class="stats-bar">
-      <div class="stat">V1.1: <strong>Preheader + from name + button</strong></div>
-      <div class="stat">V2 asset: <strong>Goal Smashed share card (not yet built)</strong></div>
-      <div class="stat">V3 dependency: <strong>Core flow integration + platform gate + stretch goal trigger</strong></div>
+      <div class="stat">Sends (45 days): <strong>191</strong></div>
+      <div class="stat">CTR: <strong>1.0%</strong></div>
+      <div class="stat">V1.1: <strong>Preheader + from name + button — Live</strong></div>
     </div>
   </div>
 </div>
@@ -771,27 +834,24 @@
         <div class="field"><div class="field-label">Preheader</div><div class="field-value missing">Not set</div></div>
         <div class="field"><div class="field-label">From name</div><div class="field-value missing">Not set</div></div>
         <div class="field"><div class="field-label">CTA</div><div class="cta-pill none">No CTA</div></div>
-        <div class="field"><div class="field-label">Body</div><div class="body-v1" style="color:#c2410c">Hi [name], What's better than a goal? Beating your goal. ✔️ 👏🏽👏🏽👏🏽👏🏽👏🏽👏🏽 <span class="check-tag">BODY MAY BE INCOMPLETE IN CIO</span></div></div>
+        <div class="field"><div class="field-label">Body</div><div class="body-v1" style="color:#c2410c">Hi [name], What's better than a goal? Beating your goal. <span class="check-tag">BODY MAY BE INCOMPLETE IN CIO</span></div></div>
       </div>
       <div class="panel panel-v11">
         <div class="panel-label label-v11"><span class="dot"></span>V1.1 Quick Fix</div>
         <div class="field"><div class="field-label">Subject</div><div class="field-value unchanged">Unchanged</div></div>
         <div class="field"><div class="field-label">Preheader</div><div class="field-value new11">Most people stop at 100. You kept going.</div></div>
         <div class="field"><div class="field-label">From name</div><div class="field-value new11">Race for Impact</div></div>
-        <div class="field"><div class="field-label">Body</div><div class="body-unchanged"><span class="unchanged-badge">Unchanged</span>Hi [name], What's better than a goal? Beating your goal. ✔️ 👏🏽👏🏽👏🏽👏🏽👏🏽👏🏽 <span class="check-tag">CHECK — may be incomplete in CIO</span></div></div>
+        <div class="field"><div class="field-label">Body</div><div class="body-unchanged"><span class="unchanged-badge">Unchanged</span>Hi [name], What's better than a goal? Beating your goal. <span class="check-tag">CHECK — may be incomplete in CIO</span></div></div>
         <div class="field"><div class="field-label">CTA</div><div class="cta-pill v11-cta">New button</div><div class="cta-note">"Share your story" — fix body first</div></div>
-        <div class="field"><div class="field-label">Follow-up</div><div class="field-value unchanged">None</div></div>
       </div>
       <div class="panel panel-v2">
         <div class="panel-label label-v2"><span class="dot"></span>V2 Rewrite</div>
         <div class="field"><div class="field-label">Subject A</div><div class="field-value new2">150%. You actually kept going.</div></div>
         <div class="field"><div class="field-label">Subject B</div><div class="subject-alt">Most people stop at 100. You didn't.</div></div>
         <div class="field"><div class="field-label">Preheader</div><div class="field-value new2">Most people stop at 100. Here's why you didn't.</div></div>
-        <div class="field"><div class="field-label">From name</div><div class="field-value new2">Race for Impact</div></div>
-        <div class="field"><div class="field-label">Body</div><div class="body-draft">You hit 100%. Then you kept going. 150% happens because people believe in you so much they can't stop giving. Take a moment to tell your story. Not the numbers. What drove you. Why this cause. Why this race. That story is worth more than you think. It's what turns your race into the next person's reason to sign up.</div></div>
+        <div class="field"><div class="field-label">Body</div><div class="body-draft">You hit 100%. Then you kept going. 150% happens because people believe in you so much they can't stop giving. Take a moment to tell your story. Not the numbers. What drove you. Why this cause. Why this race.</div></div>
         <div class="field"><div class="field-label">CTA</div><div class="cta-pill v2-cta">Tell your story</div></div>
         <div class="field"><div class="field-label">Caption</div><div class="caption-draft">"I set a fundraising goal for [cause] at HYROX. Then I hit 150%. Here's what that journey looked like: [link]"</div></div>
-        <div class="field"><div class="field-label">Follow-up</div><div class="field-value unchanged">None</div></div>
       </div>
       <div class="panel panel-v3">
         <div class="panel-label label-v3"><span class="dot"></span>V3 Vision <span class="v3-inproduct-tag">IN-PRODUCT</span></div>
